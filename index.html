@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ひっさんクエスト</title>
-  <meta property="og:title" content="ひっさんクエスト">
-    <meta property="og:description" content="【２年算数】たし算とひき算の筆算を解きながら進む冒険ゲームです。">
-    <meta property="og:type" content="website">
+  <title>ひっさんクエスト２年</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
   <style>
@@ -221,7 +219,7 @@
       <div class="relative z-10 flex flex-col items-center max-w-[72cqw] w-full">
         <div class="text-[1.25cqw] text-cyan-300 tracking-widest mb-[0.4cqw]">小学2年生の 算数ぼうけんRPG</div>
         <h1 class="text-[3.8cqw] font-bold text-amber-300 drop-shadow-[0_4px_0_#78350f] tracking-wider mb-[0.4cqw]">
-          ⚔️ ひっさんクエスト ⚔️
+          ⚔️ ひっさんクエスト２年 ⚔️
         </h1>
         <div class="text-[1.65cqw] text-white font-bold mb-[1.8cqw]">〜 けいさんの ゆうしゃ と 5つの せかい 〜</div>
 
@@ -249,70 +247,80 @@
     <div id="modeMap" class="hidden relative w-full h-full">
       <canvas id="mapCanvas" class="w-full h-full block"></canvas>
 
-      <!-- 左上：ゆうしゃステータスウィンドウ -->
-      <div id="mapStatusWin" class="dq-window absolute top-[2.2%] left-[1.6%] p-[1.1cqw] w-[24.5cqw] z-10">
-        <div class="flex items-center justify-between border-b border-slate-600 pb-[0.3cqw] mb-[0.3cqw]">
-          <div>
-            <div id="hudTitle" class="text-[0.95cqw] text-cyan-300 leading-none">みならいゆうしゃ</div>
-            <div class="text-[1.4cqw] font-bold text-amber-300">ゆうしゃ</div>
-          </div>
-          <div class="text-right">
-            <span class="text-[1.15cqw] bg-slate-800 px-[0.6cqw] py-[0.15cqw] rounded border border-slate-600">Lv.<span id="hudLv">1</span></span>
-            <div class="text-[0.9cqw] text-slate-400 mt-[0.15cqw]">つぎ: <span id="hudNextExp">20</span></div>
-          </div>
-        </div>
-        <div class="space-y-[0.26cqw] text-[1.15cqw]">
-          <div class="flex justify-between">
-            <span>HP</span>
-            <span><span id="hudHp">34</span> / <span id="hudMaxHp">34</span></span>
-          </div>
-          <div class="flex justify-between">
-            <span>MP</span>
-            <span><span id="hudMp">12</span> / <span id="hudMaxMp">12</span></span>
-          </div>
-          <div class="flex justify-between text-amber-200">
-            <span>G (おかね)</span>
-            <span><span id="hudGold">25</span> G</span>
-          </div>
-          <div class="flex justify-between text-emerald-300 text-[1.0cqw] pt-[0.2cqw] border-t border-slate-700">
-            <span>ぶき</span>
-            <span id="hudWeapon">ひのきのぼう</span>
-          </div>
-          <div class="flex justify-between text-sky-300 text-[1.0cqw]">
-            <span>たて</span>
-            <span id="hudShield">ぬののふく</span>
-          </div>
-        </div>
-      </div>
+      <!-- 上部HUD全体（重なり防止の3カラム横並びレイアウト） -->
+      <div class="absolute top-[2.2%] left-[1.6%] right-[1.6%] flex items-start justify-between gap-[1cqw] pointer-events-none z-10">
 
-      <!-- 上部中央：現在のワールド＆エリア表示バナー -->
-      <div class="dq-window absolute top-[2.2%] left-1/2 -translate-x-1/2 px-[1.4cqw] py-[0.55cqw] text-center z-10 min-w-[33cqw]">
-        <div id="worldBadge" class="text-[0.92cqw] text-cyan-300 tracking-wider">【1ばんめの せかい】はじまりの たいりく</div>
-        <div id="areaName" class="text-[1.35cqw] font-bold text-amber-300">みどりの 草原</div>
-        <div id="areaMathDesc" class="text-[0.94cqw] text-slate-200">しゅつだい：2けたの たし算・ひき算（くり上がりなし）</div>
-      </div>
+        <!-- 左上：ゆうしゃステータスウィンドウ -->
+        <div id="mapStatusWin" class="dq-window p-[1cqw] w-[24.5cqw] shrink-0 pointer-events-auto">
+          <div class="flex items-center justify-between border-b border-slate-600 pb-[0.3cqw] mb-[0.3cqw]">
+            <div>
+              <div id="hudTitle" class="text-[0.95cqw] text-cyan-300 leading-none">みならいゆうしゃ</div>
+              <div class="text-[1.4cqw] font-bold text-amber-300">ゆうしゃ</div>
+            </div>
+            <div class="text-right">
+              <span class="text-[1.15cqw] bg-slate-800 px-[0.6cqw] py-[0.15cqw] rounded border border-slate-600">Lv.<span id="hudLv">1</span></span>
+              <div class="text-[0.9cqw] text-slate-400 mt-[0.15cqw]">つぎ: <span id="hudNextExp">20</span></div>
+            </div>
+          </div>
+          <div class="space-y-[0.28cqw] text-[1.12cqw]">
+            <div class="flex items-center justify-between gap-[0.5cqw]">
+              <span class="shrink-0">HP</span>
+              <div class="flex items-center gap-[0.45cqw]">
+                <div class="w-[6.2cqw] h-[0.75cqw] bg-slate-800 rounded-full overflow-hidden border border-slate-500">
+                  <div id="hudHpBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+                </div>
+                <span class="shrink-0"><span id="hudHp">34</span>/<span id="hudMaxHp">34</span></span>
+              </div>
+            </div>
+            <div class="flex justify-between">
+              <span>MP</span>
+              <span><span id="hudMp">12</span> / <span id="hudMaxMp">12</span></span>
+            </div>
+            <div class="flex justify-between text-amber-200">
+              <span>G (おかね)</span>
+              <span><span id="hudGold">25</span> G</span>
+            </div>
+            <div class="flex justify-between text-emerald-300 text-[0.98cqw] pt-[0.2cqw] border-t border-slate-700">
+              <span>ぶき</span>
+              <span id="hudWeapon">ひのきのぼう</span>
+            </div>
+            <div class="flex justify-between text-sky-300 text-[0.98cqw]">
+              <span>たて</span>
+              <span id="hudShield">ぬののふく</span>
+            </div>
+          </div>
+        </div>
 
-      <!-- 右上：じゅもん・ワールド選択・図鑑・音・ミニマップ -->
-      <div class="absolute top-[2.2%] right-[1.6%] flex flex-col items-end gap-[0.55cqw] z-10">
-        <div class="flex gap-[0.4cqw]">
-          <button onclick="openSpellShowModal()" class="dq-window px-[0.72cqw] py-[0.42cqw] text-[1.0cqw] text-emerald-300 hover:bg-slate-800 retro-btn">
-            📜 じゅもん
-          </button>
-          <button onclick="openWorldSelectModal()" class="dq-window px-[0.72cqw] py-[0.42cqw] text-[1.0cqw] text-amber-300 hover:bg-slate-800 retro-btn">
-            🌍 せかい (<span id="hudClearedCount">0</span>/5)
-          </button>
-          <button onclick="openCollectionModal('zukan')" class="dq-window px-[0.72cqw] py-[0.42cqw] text-[1.0cqw] hover:bg-slate-800 retro-btn">
-            📖 ずかん (<span id="hudZukan">0</span>/18)
-          </button>
-          <button id="btnSound" onclick="toggleSound()" class="dq-window px-[0.65cqw] py-[0.42cqw] text-[1.0cqw] hover:bg-slate-800 retro-btn">
-            🔊
-          </button>
+        <!-- 上部中央：現在のワールド＆エリア表示バナー -->
+        <div class="dq-window px-[1.2cqw] py-[0.55cqw] text-center flex-1 max-w-[42cqw] pointer-events-auto">
+          <div id="worldBadge" class="text-[0.9cqw] text-cyan-300 tracking-wider">【1ばんめの せかい】はじまりの たいりく</div>
+          <div id="areaName" class="text-[1.3cqw] font-bold text-amber-300">みどりの 草原</div>
+          <div id="areaMathDesc" class="text-[0.9cqw] text-slate-200">しゅつだい：2けたの たし算・ひき算（くり上がりなし）</div>
         </div>
-        <!-- レーダーミニマップ -->
-        <div id="minimapBox" class="dq-window p-[0.35cqw]">
-          <canvas id="minimapCanvas" width="128" height="96" class="w-[11cqw] h-[8.25cqw] block rounded"></canvas>
-          <div id="minimapLabel" class="text-[0.82cqw] text-center text-slate-300 mt-[0.12cqw]">せかいちず</div>
+
+        <!-- 右上：じゅもん・ワールド選択・図鑑・音・ミニマップ -->
+        <div class="flex flex-col items-end gap-[0.5cqw] shrink-0 pointer-events-auto">
+          <div class="flex gap-[0.35cqw]">
+            <button onclick="openSpellShowModal()" class="dq-window px-[0.65cqw] py-[0.4cqw] text-[0.96cqw] text-emerald-300 hover:bg-slate-800 retro-btn">
+              📜 じゅもん
+            </button>
+            <button onclick="openWorldSelectModal()" class="dq-window px-[0.65cqw] py-[0.4cqw] text-[0.96cqw] text-amber-300 hover:bg-slate-800 retro-btn">
+              🌍 せかい (<span id="hudClearedCount">0</span>/5)
+            </button>
+            <button onclick="openCollectionModal('zukan')" class="dq-window px-[0.65cqw] py-[0.4cqw] text-[0.96cqw] hover:bg-slate-800 retro-btn">
+              📖 ずかん (<span id="hudZukan">0</span>/18)
+            </button>
+            <button id="btnSound" onclick="toggleSound()" class="dq-window px-[0.6cqw] py-[0.4cqw] text-[0.96cqw] hover:bg-slate-800 retro-btn">
+              🔊
+            </button>
+          </div>
+          <!-- レーダーミニマップ -->
+          <div id="minimapBox" class="dq-window p-[0.35cqw]">
+            <canvas id="minimapCanvas" width="128" height="96" class="w-[11cqw] h-[8.25cqw] block rounded"></canvas>
+            <div id="minimapLabel" class="text-[0.82cqw] text-center text-slate-300 mt-[0.12cqw]">せかいちず</div>
+          </div>
         </div>
+
       </div>
 
       <!-- 左下：マップイベント・会話メッセージウィンドウ -->
@@ -348,11 +356,17 @@
 
       <!-- 左カラム（5列）：ステータス ＋ モンスター ＋ バトルメッセージ -->
       <div class="col-span-5 flex flex-col justify-between gap-[1cqw] h-full">
-        <div id="battleStatusWin" class="dq-window p-[0.95cqw]">
-          <div class="flex justify-between items-center text-[1.28cqw]">
-            <span class="font-bold text-amber-300">ゆうしゃ Lv.<span id="btlLv">1</span></span>
-            <span>HP: <span id="btlHp" class="font-bold">34</span>/<span id="btlMaxHp">34</span></span>
-            <span>MP: <span id="btlMp" class="text-cyan-300 font-bold">12</span>/<span id="btlMaxMp">12</span></span>
+        <div id="battleStatusWin" class="dq-window p-[0.9cqw]">
+          <div class="flex justify-between items-center text-[1.18cqw] gap-[0.5cqw]">
+            <span class="font-bold text-amber-300 shrink-0">ゆうしゃ Lv.<span id="btlLv">1</span></span>
+            <div class="flex items-center gap-[0.4cqw]">
+              <span>HP:</span>
+              <div class="w-[5.2cqw] h-[0.72cqw] bg-slate-800 rounded-full overflow-hidden border border-slate-500">
+                <div id="btlHpBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+              </div>
+              <span class="font-bold"><span id="btlHp">34</span>/<span id="btlMaxHp">34</span></span>
+            </div>
+            <span class="shrink-0">MP: <span id="btlMp" class="text-cyan-300 font-bold">12</span>/<span id="btlMaxMp">12</span></span>
           </div>
         </div>
 
@@ -445,7 +459,7 @@
             <!-- 左：筆算の式＆補助メモ -->
             <div class="col-span-6 flex flex-col items-center justify-center bg-slate-950 p-[1.1cqw] rounded-xl border border-slate-700">
               <div class="text-[0.98cqw] text-slate-400 mb-[0.5cqw] text-center">
-                上の「メモ」を おすと くり上がり(1)・くり下がりメモが 書けるよ
+                上の「メモ」を おすと くり上がり(1・2)・くり下がりメモが 書けるよ
               </div>
 
               <div class="inline-block">
@@ -456,6 +470,7 @@
                   <div class="w-[3.1cqw] h-[2.4cqw]"></div>
                 </div>
 
+                <!-- 1段目 -->
                 <div class="grid grid-cols-4 gap-[0.25cqw] items-center justify-items-center">
                   <div class="hissan-cell"></div>
                   <div id="top-2" class="hissan-cell font-bold"></div>
@@ -463,6 +478,15 @@
                   <div id="top-0" class="hissan-cell font-bold"></div>
                 </div>
 
+                <!-- 2段目（3つの数のたし算のときだけ表示） -->
+                <div id="mid-row" class="hidden grid grid-cols-4 gap-[0.25cqw] items-center justify-items-center">
+                  <div class="hissan-cell"></div>
+                  <div id="mid-2" class="hissan-cell font-bold"></div>
+                  <div id="mid-1" class="hissan-cell font-bold"></div>
+                  <div id="mid-0" class="hissan-cell font-bold"></div>
+                </div>
+
+                <!-- 一番下の段（演算記号＋下段の数字） -->
                 <div class="grid grid-cols-4 gap-[0.25cqw] items-center justify-items-center border-b-4 border-white pb-[0.25cqw]">
                   <div id="op-cell" class="hissan-cell text-amber-300 font-bold">+</div>
                   <div id="bot-2" class="hissan-cell font-bold"></div>
@@ -807,7 +831,7 @@
         id: 1,
         badge: '【1ばんめの せかい】はじまりの たいりく',
         name: 'みどりの 草原と まおうの しろ',
-        mathDesc: 'しゅつだい：2けたの たし算・ひき算（くり上がり・くり下がり にゅうもん）',
+        mathDesc: 'しゅつだい：2けたの たし算・ひき算（くり上がり・くり下がり なし）',
         townName: 'はじまりの 町「アルフ」',
         caveName: 'ちかめいきゅう「まよいの どうくつ」',
         bossId: 'w1_boss',
@@ -816,8 +840,8 @@
         endingTitle: '1ばんめの せかい「はじまりの たいりく」クリア！',
         endingStory: 'まおうりゅうおうを たおし、はじまりの たいりくに へいわが もどった！\nしかし 空の かなたには まだ 4つの せかいが 広がっている。\nゆうしゃの あたらしい ぼうけんが いま はじまる——！',
         npcs: [
-          { x: 4, y: 4, color: '#38bdf8', msg: '👴「くり上がりの たし算は、一のくらいが 10いじょうに なったら、上の メモわくを おして『1』を 書くんじゃぞ！」' },
-          { x: 11, y: 4, color: '#f472b6', msg: '👩「くり下がりの ひき算は、十のくらいから 10を かりてくるの。上の メモわくを おすと ななめ線が 引けて べんりよ！」' },
+          { x: 4, y: 4, color: '#38bdf8', msg: '👴「まずは ひっ算の きほんじゃ！ 一のくらいどうし、十のくらいどうしを まっすぐ たてに そろえて けいさんしよう！」' },
+          { x: 11, y: 4, color: '#f472b6', msg: '👩「ひき算の ときも おなじ！ 右の 一のくらいから じゅんばんに ひいていこうね！」' },
           { x: 9, y: 7, color: '#facc15', msg: '🧑「北東の『まおうの しろ』で まおうりゅうおうを たおすと、2ばんめの せかい『エターナル・フロスト』への とびらが ひらくぞ！」' }
         ],
         shopItems: [
@@ -831,7 +855,7 @@
         id: 2,
         badge: '【2ばんめの せかい】しろがねの こおりの せかい',
         name: 'エターナル・フロスト',
-        mathDesc: 'しゅつだい：くり上がりたし算・くり下がりひき算の パワーアップとっくん！',
+        mathDesc: 'しゅつだい：2けたの くり上がりたし算・くり下がりひき算（こたえが 2けた）',
         townName: 'こおりの 町「クリスタリア」',
         caveName: 'こおりの どうくつ「フロストケイブ」',
         bossId: 'w2_boss',
@@ -840,9 +864,9 @@
         endingTitle: '2ばんめの せかい「しろがねの こおりの せかい」クリア！',
         endingStory: 'こおりりゅうグラキエスを うちたおし、こごえていた せかいに あたたかな 光が さしこんだ！\nつぎなる ぶたいは 雲の うえに うかぶ 天空の せかい——！',
         npcs: [
-          { x: 4, y: 4, color: '#38bdf8', msg: '🧙‍♂️「この せかいでは くり上がりと くり下がりが れんぞくで 出るぞ！ あせらず 一のくらいから けいさんしよう！」' },
-          { x: 11, y: 4, color: '#f472b6', msg: '🧝‍♀️「北東の こおりの しろに こおりりゅうグラキエスが いるわ。ほのおのつるぎが あれば 心強いはず！」' },
-          { x: 9, y: 7, color: '#facc15', msg: '🛡️「しゅび力が 高いと ボスの こうげきも しっかり ふせげるぞ。たての 買いかえも わすれずにな！」' }
+          { x: 4, y: 4, color: '#38bdf8', msg: '🧙‍♂️「一のくらいが 10いじょうに なったら、上の メモわくを おして『1』を くり上げよう！」' },
+          { x: 11, y: 4, color: '#f472b6', msg: '🧝‍♀️「くり下がりの ひき算は、十のくらいから 10を かりてくるの。メモわくを おすと ななめ線が 引けるわよ！」' },
+          { x: 9, y: 7, color: '#facc15', msg: '🛡️「北東の こおりの しろに こおりりゅうグラキエスが いるぞ。ほのおのつるぎを 買って いどもう！」' }
         ],
         shopItems: [
           { id: 'w2_sw1', type: 'weapon', name: 'ほのおのつるぎ',   power: 16, price: 110, desc: 'こうげき +16（こおりに 強い！）' },
@@ -855,7 +879,7 @@
         id: 3,
         badge: '【3ばんめの せかい】天空の せかい',
         name: 'セレスティア',
-        mathDesc: 'しゅつだい：3けたの ひっ算・100や 200からの くり下がりひき算！',
+        mathDesc: 'しゅつだい：百のくらいへ くり上がる たし算・百のくらいから くり下がる ひき算！',
         townName: '天空の 町「ラピュセル」',
         caveName: '雲の しんでん「スカイダンジョン」',
         bossId: 'w3_boss',
@@ -864,8 +888,8 @@
         endingTitle: '3ばんめの せかい「天空の せかい」クリア！',
         endingStory: '天空しんゼフィロスに みとめられ、ゆうしゃは 空の まもりびとの あかしを さずかった！\nしかし 大地の おくそこでは やみの まどうていこくが 動きはじめていた——！',
         npcs: [
-          { x: 4, y: 4, color: '#facc15', msg: '👼「『100 - 46』のような けいさんは、百のくらいから 十のくらいへ くり下げて 考えるのが コツだよ！」' },
-          { x: 11, y: 4, color: '#38bdf8', msg: '🕊️「3けたの たし算でも やることは おなじ！ 一のくらい → 十のくらい → 百のくらいの じゅんばんだよ！」' },
+          { x: 4, y: 4, color: '#facc15', msg: '👼「『64+83』や『89+45』のように、十のくらいが 10いじょうに なったら 百のくらいへ 1 くり上げよう！」' },
+          { x: 11, y: 4, color: '#38bdf8', msg: '🕊️「『125-47』や『100-3』のような ひき算は、百のくらいから 十のくらいへ くり下げて 考えるのが コツだよ！」' },
           { x: 9, y: 7, color: '#f472b6', msg: '⚔️「北東の 天空しんでんにいる ゼフィロスは とっても 強いよ。レベルを 上げて いどもう！」' }
         ],
         shopItems: [
@@ -879,7 +903,7 @@
         id: 4,
         badge: '【4ばんめの せかい】やみの まどうていこく',
         name: 'アビス・アルカナ',
-        mathDesc: 'しゅつだい：3けたどうしの れんぞく くり上がり・くり下がり！',
+        mathDesc: 'しゅつだい：3つの 数の たし算ひっ算（3だんの ひっ算にちょうせん！）',
         townName: 'まどうの かくれ里「アルカナ」',
         caveName: 'ふういんの めいきゅう「アビスホール」',
         bossId: 'w4_boss',
@@ -888,8 +912,8 @@
         endingTitle: '4ばんめの せかい「やみの まどうていこく」クリア！',
         endingStory: 'まどうこうていザルクの やぼうを うちくだき、やみの ふういんが とけはなたれた！\nいよいよ つぎは すべての せかいの ちょうてん——5ばんめの せかい「星くずの しんでん」だ！',
         npcs: [
-          { x: 4, y: 4, color: '#c084fc', msg: '🔮「3けた＋3けたの ひっ算では、一のくらいと 十のくらいの りょうほうで くり上がりが おきることが あるぞ！」' },
-          { x: 11, y: 4, color: '#38bdf8', msg: '📜「メモを しっかり 使えば、どんな 大きな 数の ひっ算でも まちがえないわ！」' },
+          { x: 4, y: 4, color: '#c084fc', msg: '🔮「3つの 数を たす ときは、3だんの ひっ算に して 一のくらいを 3つ ぜんぶ たしてから 十のくらいを たすぞ！」' },
+          { x: 11, y: 4, color: '#38bdf8', msg: '📜「一のくらいを 3つ たして 20いじょうに なったら、メモわくを 2かい おして『2』を くり上げよう！」' },
           { x: 9, y: 7, color: '#facc15', msg: '👑「まどうこうていザルクを たおせば、いよいよ さいごの 5ばんめの せかいへ たびだてるぞ！」' }
         ],
         shopItems: [
@@ -903,7 +927,7 @@
         id: 5,
         badge: '【5ばんめの せかい】星くずの しんでん',
         name: 'アストラル・ジェネシス',
-        mathDesc: 'しゅつだい：すべての けいさん まとめ＆ラストボス 15びょう タイムアタック！',
+        mathDesc: 'しゅつだい：はってんもんだい「3けた ± 2けた・1けた」＆ 15びょう タイムアタック！',
         townName: '星くずの せいいき「ステラ」',
         caveName: 'ぎんがの みち「コズミックロード」',
         bossId: 'w5_boss',
@@ -912,7 +936,7 @@
         endingTitle: '🏆 5つの せかい ぜんぶ クリア！グランドフィナーレ 🏆',
         endingStory: 'そうせいしんオメガを うちたおし、5つの すべての せかいを すくった！\nきみこそ すべての ひっ算を マスターした しんの「でんせつの けいさんゆうしゃ」だ！！\nおめでとう！ これからも じしんを もって 算数の ぼうけんを つづけよう！',
         npcs: [
-          { x: 4, y: 4, color: '#fde047', msg: '🌟「ここが さいごの せかい『アストラル・ジェネシス』だ！ これまで 学んだ すべての ひっ算の 力が ためされるぞ！」' },
+          { x: 4, y: 4, color: '#fde047', msg: '🌟「ここが さいごの せかい！『325+26』や『854+9』『532-28』『617-9』のような 3けたの はってんひっ算が 出るぞ！」' },
           { x: 11, y: 4, color: '#38bdf8', msg: '⏳「北東の しんでんに まつ『そうせいしんオメガ』は、15びょう い内に ひっ算を とく タイムアタック しょうぶを いどんでくるわ！」' },
           { x: 9, y: 7, color: '#f472b6', msg: '🏆「そうせいしんオメガを たおせば、5つの せかい ぜんぶ クリアの グランドフィナーレだ！ がんばれ、ゆうしゃよ！」' }
         ],
@@ -2343,6 +2367,7 @@
     }
 
     function generateProblem(worldNum, cmd) {
+      // ぼうぎょ・ホイミはどの世界でもやさしい2けたのたし算（くり上がりなし）
       if (cmd === 'defend' || cmd === 'hoimi') {
         const a1 = randInt(1, 5), a0 = randInt(1, 4);
         const b1 = randInt(1, 4), b0 = randInt(1, 5);
@@ -2350,6 +2375,7 @@
         return { top, bot, op: '+', ans: top + bot };
       }
 
+      // ベホイミは2けたのくり上がりたし算
       if (cmd === 'behoimi') {
         const a1 = randInt(3, 7), a0 = randInt(5, 9);
         const b0 = randInt(10 - a0, 9), b1 = randInt(2, 6);
@@ -2358,61 +2384,113 @@
       }
 
       if (worldNum === 1) {
+        // 第1世界：2けたのたし算・ひき算（くり上がり・くり下がりなし）例: 52+47, 97-62
         if (Math.random() < 0.5) {
-          const a1 = randInt(1, 6), a0 = randInt(2, 8);
-          const b1 = randInt(1, 8 - a1), b0 = randInt(1, 9);
+          const a1 = randInt(1, 6), a0 = randInt(1, 8);
+          const b1 = randInt(1, 9 - a1), b0 = randInt(1, 9 - a0);
           const top = a1 * 10 + a0, bot = b1 * 10 + b0;
           return { top, bot, op: '+', ans: top + bot };
         } else {
-          const a1 = randInt(4, 9), a0 = randInt(4, 9);
+          const a1 = randInt(3, 9), a0 = randInt(2, 9);
           const b1 = randInt(1, a1 - 1), b0 = randInt(1, a0);
           const top = a1 * 10 + a0, bot = b1 * 10 + b0;
           return { top, bot, op: '-', ans: top - bot };
         }
       } else if (worldNum === 2) {
+        // 第2世界：2けたのくり上がりたし算・くり下がりひき算（答えが2けた）例: 37+35, 54-36
         if (Math.random() < 0.5) {
-          const a1 = randInt(3, 8), a0 = randInt(5, 9);
-          const b0 = randInt(10 - a0, 9), b1 = randInt(3, 8);
+          const a1 = randInt(2, 5), a0 = randInt(4, 9);
+          const b0 = randInt(10 - a0, 9), b1 = randInt(1, 8 - a1);
           const top = a1 * 10 + a0, bot = b1 * 10 + b0;
           return { top, bot, op: '+', ans: top + bot };
         } else {
-          const a1 = randInt(4, 9), a0 = randInt(0, 6);
+          const a1 = randInt(4, 9), a0 = randInt(0, 7);
           const b0 = randInt(a0 + 1, 9), b1 = randInt(1, a1 - 1);
           const top = a1 * 10 + a0, bot = b1 * 10 + b0;
           return { top, bot, op: '-', ans: top - bot };
         }
       } else if (worldNum === 3) {
-        const r = randInt(1, 3);
+        // 第3世界：百のくらいへくり上がるたし算（64+83, 89+45, 26+74）・百のくらいからくり下がるひき算（125-47, 108-59, 100-3）
+        const r = randInt(1, 4);
         if (r === 1) {
-          const top = Math.random() < 0.5 ? 100 : 200;
-          const bot = randInt(18, 89);
-          return { top, bot, op: '-', ans: top - bot };
-        } else if (r === 2) {
-          const top = randInt(125, 348), bot = randInt(36, 95);
+          // 2けた＋2けた＝3けた（十のくらいで百へくり上がり、またはぴったり100）
+          if (Math.random() < 0.35) {
+            const top = randInt(21, 79);
+            const bot = 100 - top;
+            return { top, bot, op: '+', ans: 100 };
+          }
+          const top = randInt(54, 98);
+          const bot = randInt(101 - top, 89);
           return { top, bot, op: '+', ans: top + bot };
+        } else if (r === 2) {
+          // 100からのひき算（例: 100-3, 100-46）
+          const bot = Math.random() < 0.35 ? randInt(2, 9) : randInt(12, 89);
+          return { top: 100, bot, op: '-', ans: 100 - bot };
+        } else if (r === 3) {
+          // 十のくらいが0の3けたからのひき算（例: 108-59）
+          const a0 = randInt(1, 8);
+          const top = 100 + a0;
+          const b0 = randInt(a0 + 1, 9);
+          const b1 = randInt(2, 8);
+          const bot = b1 * 10 + b0;
+          return { top, bot, op: '-', ans: top - bot };
         } else {
-          const top = randInt(120, 265), bot = randInt(34, 89);
+          // 百のくらいからくり下がる3けた－2けた（例: 125-47）
+          const a1 = randInt(1, 5), a0 = randInt(0, 7);
+          const top = 100 + a1 * 10 + a0;
+          const b1 = randInt(a1 + 1, 9), b0 = randInt(a0 + 1, 9);
+          const bot = b1 * 10 + b0;
           return { top, bot, op: '-', ans: top - bot };
         }
       } else if (worldNum === 4) {
-        if (Math.random() < 0.5) {
-          const top = randInt(248, 579), bot = randInt(165, 389);
-          return { top, bot, op: '+', ans: top + bot };
-        } else {
-          const top = randInt(412, 821), bot = randInt(158, 379);
-          return { top, bot, op: '-', ans: top - bot };
-        }
+        // 第4世界：3つの数のたし算筆算（例: 34+47+25, 48+69+27, 76+38+9）
+        const top = randInt(24, 88);
+        const mid = randInt(25, 79);
+        const bot = Math.random() < 0.3 ? randInt(6, 9) : randInt(14, 68);
+        return { top, mid, bot, op: '+', ans: top + mid + bot };
       } else {
-        const r = randInt(1, 3);
+        // 第5世界：発展問題（3けた ± 2けた・1けた：画像2の①〜⑧）＋ 3つの数のたし算ミックス
+        const r = randInt(1, 5);
         if (r === 1) {
-          const top = randInt(356, 648), bot = randInt(175, 349);
+          // 3けた＋2けた（例: 325+26, 542+38, 419+80）
+          const h = randInt(2, 8);
+          const a1 = randInt(1, 6), a0 = randInt(2, 9);
+          const b1 = randInt(1, 9 - a1), b0 = randInt(10 - a0, 9);
+          const top = h * 100 + a1 * 10 + a0;
+          const bot = b1 * 10 + b0;
           return { top, bot, op: '+', ans: top + bot };
         } else if (r === 2) {
-          const top = randInt(501, 912), bot = randInt(238, 489);
+          // 3けた＋1けた（例: 854+9）
+          const h = randInt(2, 8), a1 = randInt(1, 8), a0 = randInt(3, 9);
+          const bot = randInt(10 - a0, 9);
+          const top = h * 100 + a1 * 10 + a0;
+          return { top, bot, op: '+', ans: top + bot };
+        } else if (r === 3) {
+          // 3けた－2けた（例: 784-15, 532-28, 473-73）
+          const h = randInt(3, 9);
+          if (Math.random() < 0.3) {
+            const b1 = randInt(2, 8), b0 = randInt(1, 9);
+            const bot = b1 * 10 + b0;
+            const top = h * 100 + bot;
+            return { top, bot, op: '-', ans: h * 100 };
+          }
+          const a1 = randInt(2, 8), a0 = randInt(0, 7);
+          const b1 = randInt(1, a1 - 1), b0 = randInt(a0 + 1, 9);
+          const top = h * 100 + a1 * 10 + a0;
+          const bot = b1 * 10 + b0;
+          return { top, bot, op: '-', ans: top - bot };
+        } else if (r === 4) {
+          // 3けた－1けた（例: 617-9）
+          const h = randInt(2, 9), a1 = randInt(0, 8), a0 = randInt(0, 7);
+          const bot = randInt(a0 + 1, 9);
+          const top = h * 100 + a1 * 10 + a0;
           return { top, bot, op: '-', ans: top - bot };
         } else {
-          const bot = randInt(124, 289);
-          return { top: 400, bot, op: '-', ans: 400 - bot };
+          // まとめとして3つの数のたし算も出題
+          const top = randInt(34, 89);
+          const mid = randInt(28, 78);
+          const bot = randInt(15, 67);
+          return { top, mid, bot, op: '+', ans: top + mid + bot };
         }
       }
     }
@@ -2584,11 +2662,17 @@
     }
 
     function renderHissanBoard() {
-      const { top, bot, op } = state.problem;
+      const { top, mid, bot, op } = state.problem;
       const topD = getDigitsArray(top);
       const botD = getDigitsArray(bot);
+      const hasMid = typeof mid === 'number';
+      const midD = hasMid ? getDigitsArray(mid) : ['', '', ''];
 
       document.getElementById('op-cell').textContent = op;
+
+      // 3つの数のたし算のときは2段目を表示
+      const midRowEl = document.getElementById('mid-row');
+      midRowEl.classList.toggle('hidden', !hasMid);
 
       for (let i = 0; i < 3; i++) {
         const topEl = document.getElementById(`top-${i}`);
@@ -2599,6 +2683,7 @@
           topEl.classList.remove('slash-out', 'text-slate-400');
         }
 
+        document.getElementById(`mid-${i}`).textContent = midD[i];
         document.getElementById(`bot-${i}`).textContent = botD[i];
 
         const ansEl = document.getElementById(`ans-${i}`);
@@ -2609,8 +2694,11 @@
       [1, 2].forEach(pos => {
         const memoEl = document.getElementById(`memo-${pos}`);
         memoEl.classList.remove('active-carry', 'active-borrow');
-        if (state.memos[pos] === 'carry') {
+        if (state.memos[pos] === 'carry1') {
           memoEl.textContent = '1';
+          memoEl.classList.add('active-carry');
+        } else if (state.memos[pos] === 'carry2') {
+          memoEl.textContent = '2';
           memoEl.classList.add('active-carry');
         } else if (state.memos[pos] === 'borrow') {
           const orig = Number(topD[pos] || 0);
@@ -2625,7 +2713,10 @@
     function toggleMemo(pos) {
       sfx.cursor();
       if (state.problem.op === '+') {
-        state.memos[pos] = state.memos[pos] === 'carry' ? '' : 'carry';
+        // たし算のメモは 1 → 2 → けす の順に切り替え（3つの数のたし算のくり上がり2に対応）
+        if (state.memos[pos] === '') state.memos[pos] = 'carry1';
+        else if (state.memos[pos] === 'carry1') state.memos[pos] = 'carry2';
+        else state.memos[pos] = '';
       } else {
         state.memos[pos] = state.memos[pos] === 'borrow' ? '' : 'borrow';
       }
@@ -2929,7 +3020,7 @@
       c.textAlign = 'center';
       c.fillStyle = '#92400e';
       c.font = 'bold 34px "DotGothic16", sans-serif';
-      c.fillText('⚔️ ひっさんクエスト 〜けいさんの ゆうしゃ〜 ⚔️', 800, 145);
+      c.fillText('⚔️ ひっさんクエスト２年 〜けいさんの ゆうしゃ〜 ⚔️', 800, 145);
 
       c.fillStyle = '#b91c1c';
       c.font = 'bold 76px "DotGothic16", sans-serif';
@@ -3031,7 +3122,7 @@
       c.textAlign = 'right';
       c.fillStyle = '#92400e';
       c.font = 'bold 32px "DotGothic16", sans-serif';
-      c.fillText('ひっさんクエスト おうりつ 算数ギルド', 1320, 965);
+      c.fillText('ひっさんクエスト２年 おうりつ 算数ギルド', 1320, 965);
 
       // 赤い認定スタンプ印
       c.save();
@@ -3097,6 +3188,16 @@
     // =========================================================
     // 14. HUD更新・図鑑＆実績メダルモーダル
     // =========================================================
+    function updateHpGauge(barEl, hp, maxHp) {
+      if (!barEl) return;
+      const pct = Math.max(0, Math.min(100, (hp / Math.max(1, maxHp)) * 100));
+      barEl.style.width = pct + '%';
+      barEl.classList.remove('bg-emerald-400', 'bg-amber-400', 'bg-rose-500');
+      if (pct <= 25) barEl.classList.add('bg-rose-500');
+      else if (pct <= 50) barEl.classList.add('bg-amber-400');
+      else barEl.classList.add('bg-emerald-400');
+    }
+
     function applyWindowDangerStyle(el, hp, maxHp) {
       el.classList.remove('danger', 'caution');
       const ratio = hp / maxHp;
@@ -3111,6 +3212,7 @@
       document.getElementById('hudNextExp').textContent = Math.max(0, state.nextExp - state.exp);
       document.getElementById('hudHp').textContent = state.hp;
       document.getElementById('hudMaxHp').textContent = state.maxHp;
+      updateHpGauge(document.getElementById('hudHpBar'), state.hp, state.maxHp);
       document.getElementById('hudMp').textContent = state.mp;
       document.getElementById('hudMaxMp').textContent = state.maxMp;
       document.getElementById('hudGold').textContent = state.gold;
@@ -3127,6 +3229,7 @@
       document.getElementById('btlLv').textContent = state.lv;
       document.getElementById('btlHp').textContent = state.hp;
       document.getElementById('btlMaxHp').textContent = state.maxHp;
+      updateHpGauge(document.getElementById('btlHpBar'), state.hp, state.maxHp);
       document.getElementById('btlMp').textContent = state.mp;
       document.getElementById('btlMaxMp').textContent = state.maxMp;
       document.getElementById('btlStreak').textContent = state.currentStreak;
