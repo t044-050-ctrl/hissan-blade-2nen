@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ひっさんクエスト２年</title>
-  <meta property="og:title" content="ひっさんクエスト２年">
-    <meta property="og:description" content="【２年算数】たし算とひき算の筆算を解きながら進む冒険ゲームです。">
-    <meta property="og:type" content="website">
+  <title>ひっさんブレイド</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
@@ -112,6 +109,28 @@
     }
     .flash-damage {
       animation: flashRed 0.35s ease-out;
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-12px, 6px); }
+      30% { transform: translate(12px, -6px); }
+      45% { transform: translate(-10px, -4px); }
+      60% { transform: translate(10px, 5px); }
+      75% { transform: translate(-6px, 3px); }
+      90% { transform: translate(6px, -2px); }
+    }
+    .anim-screen-shake {
+      animation: screenShake 0.42s ease-in-out;
+    }
+
+    @keyframes enemyDefeat {
+      0% { opacity: 1; transform: scale(1) rotate(0deg); }
+      75% { opacity: 0.85; transform: scale(0.35) rotate(540deg); }
+      100% { opacity: 0; transform: scale(0) rotate(720deg); }
+    }
+    .anim-enemy-defeat {
+      animation: enemyDefeat 0.8s ease-in forwards !important;
     }
 
     @keyframes starTwinkle {
@@ -222,7 +241,7 @@
       <div class="relative z-10 flex flex-col items-center max-w-[72cqw] w-full">
         <div class="text-[1.25cqw] text-cyan-300 tracking-widest mb-[0.4cqw]">小学2年生の 算数ぼうけんRPG</div>
         <h1 class="text-[3.8cqw] font-bold text-amber-300 drop-shadow-[0_4px_0_#78350f] tracking-wider leading-tight mb-[0.4cqw]">
-          ⚔️ ひっさんクエスト ⚔️<br>２年
+          ⚔️ ひっさんブレイド ⚔️<br>２年
         </h1>
         <div class="text-[1.65cqw] text-white font-bold mb-[1.8cqw]">〜 けいさんの ゆうしゃ と 5つの せかい 〜</div>
 
@@ -2353,7 +2372,9 @@
         const wData = WORLDS[monster.world - 1];
         document.getElementById('btlAreaTag').textContent = wData.badge;
         document.getElementById('enemyName').textContent = monster.name;
-        document.getElementById('monsterSprite').innerHTML = monster.svg;
+        const spriteEl = document.getElementById('monsterSprite');
+        spriteEl.classList.remove('anim-enemy-defeat', 'anim-shake');
+        spriteEl.innerHTML = monster.svg;
         updateBattleUI();
 
         const intro = monster.isTimeAttack
@@ -2843,6 +2864,11 @@
       state.hp = Math.max(0, state.hp - dmg);
       updateBattleUI();
 
+      const viewport = document.getElementById('gameViewport');
+      viewport.classList.remove('anim-screen-shake');
+      void viewport.offsetWidth;
+      viewport.classList.add('anim-screen-shake');
+
       const stageBox = document.getElementById('monsterStageBox');
       stageBox.classList.remove('flash-damage');
       void stageBox.offsetWidth;
@@ -2860,6 +2886,11 @@
 
     function handleVictory() {
       const m = state.enemy;
+      const sprite = document.getElementById('monsterSprite');
+      sprite.classList.remove('anim-shake');
+      void sprite.offsetWidth;
+      sprite.classList.add('anim-enemy-defeat');
+
       state.totalWins += 1;
       state.defeatCounts[m.id] = (state.defeatCounts[m.id] || 0) + 1;
       state.exp += m.exp;
@@ -3023,7 +3054,7 @@
       c.textAlign = 'center';
       c.fillStyle = '#92400e';
       c.font = 'bold 34px "DotGothic16", sans-serif';
-      c.fillText('⚔️ ひっさんクエスト２年 〜けいさんの ゆうしゃ〜 ⚔️', 800, 145);
+      c.fillText('⚔️ ひっさんブレイド ２年 〜けいさんの ゆうしゃ〜 ⚔️', 800, 145);
 
       c.fillStyle = '#b91c1c';
       c.font = 'bold 76px "DotGothic16", sans-serif';
@@ -3125,7 +3156,7 @@
       c.textAlign = 'right';
       c.fillStyle = '#92400e';
       c.font = 'bold 32px "DotGothic16", sans-serif';
-      c.fillText('ひっさんクエスト２年 おうりつ 算数ギルド', 1320, 965);
+      c.fillText('ひっさんブレイド おうりつ 算数ギルド', 1320, 965);
 
       // 赤い認定スタンプ印
       c.save();
@@ -3144,7 +3175,7 @@
       // PNGファイルとしてダウンロード実行
       const link = document.createElement('a');
       const fileTag = isFinal ? 'grand_finale' : `world${lastEndedWorld}_clear`;
-      link.download = `hissan_quest_${fileTag}_Lv${state.lv}.png`;
+      link.download = `hissan_blade_${fileTag}_Lv${state.lv}.png`;
       link.href = canvas.toDataURL('image/png');
       document.body.appendChild(link);
       link.click();
