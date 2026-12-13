@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ひっさんブレイド２年</title>
-  <meta property="og:title" content="ひっさんブレイド２年">
-    <meta property="og:description" content="【２年算数】たし算とひき算の筆算を解きながら進む冒険ゲームです。">
-    <meta property="og:type" content="website">
+  <title>ひっさんブレイド</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
@@ -462,7 +459,7 @@
           </div>
 
           <div id="commandHintBox" class="bg-slate-900/90 border border-slate-700 rounded-lg p-[1cqw] text-[1.1cqw] text-amber-200">
-            💡 ヒント：8びょう い内に せいかいすると「かいしんの いちげき」になるよ！
+            💡 ヒント：5びょう い内に せいかいすると「かいしんの いちげき」になるよ！
           </div>
         </div>
 
@@ -1109,7 +1106,7 @@
     const MONSTERS = [
       // --- 1ばんめの せかい ---
       {
-        id: 'slime', name: 'スライムん', world: 1, hp: 18, atk: 5, exp: 12, gold: 10,
+        id: 'slime', name: 'スライムん', world: 1, hp: 40, atk: 5, exp: 12, gold: 10,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="7" y="2" width="2" height="2" fill="#38bdf8"/>
           <rect x="6" y="4" width="4" height="2" fill="#38bdf8"/>
@@ -1123,7 +1120,7 @@
         </svg>`
       },
       {
-        id: 'dracky', name: 'ドラキーマ', world: 1, hp: 25, atk: 7, exp: 18, gold: 15,
+        id: 'dracky', name: 'ドラキーマ', world: 1, hp: 48, atk: 7, exp: 18, gold: 15,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="1" y="4" width="4" height="3" fill="#7e22ce"/>
           <rect x="11" y="4" width="4" height="3" fill="#7e22ce"/>
@@ -1134,7 +1131,7 @@
         </svg>`
       },
       {
-        id: 'ghost', name: 'おばけキャンドル', world: 1, hp: 32, atk: 9, exp: 25, gold: 22,
+        id: 'ghost', name: 'おばけキャンドル', world: 1, hp: 56, atk: 9, exp: 25, gold: 22,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="7" y="1" width="2" height="3" fill="#facc15"/>
           <rect x="6" y="2" width="4" height="2" fill="#ef4444"/>
@@ -1145,7 +1142,7 @@
         </svg>`
       },
       {
-        id: 'w1_sub', name: 'ストーンゴーレム', world: 1, hp: 52, atk: 12, exp: 55, gold: 60,
+        id: 'w1_sub', name: 'ストーンゴーレム', world: 1, hp: 85, atk: 12, exp: 55, gold: 60,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="4" y="2" width="8" height="4" fill="#78716c"/>
           <rect x="6" y="4" width="4" height="1" fill="#ef4444"/>
@@ -1155,7 +1152,7 @@
         </svg>`
       },
       {
-        id: 'w1_boss', name: 'まおうりゅうおう', world: 1, isWorldBoss: true, hp: 82, atk: 15, exp: 120, gold: 150,
+        id: 'w1_boss', name: 'まおうりゅうおう', world: 1, isWorldBoss: true, hp: 130, atk: 15, exp: 120, gold: 150,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="3" y="1" width="2" height="3" fill="#facc15"/>
           <rect x="11" y="1" width="2" height="3" fill="#facc15"/>
@@ -1171,7 +1168,7 @@
 
       // --- 2ばんめの せかい ---
       {
-        id: 'iceslime', name: 'つららスライム', world: 2, hp: 58, atk: 14, exp: 48, gold: 45,
+        id: 'iceslime', name: 'つららスライム', world: 2, hp: 98, atk: 14, exp: 48, gold: 45,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="7" y="1" width="2" height="3" fill="#e0f2fe"/>
           <rect x="5" y="4" width="6" height="3" fill="#bae6fd"/>
@@ -1181,7 +1178,7 @@
         </svg>`
       },
       {
-        id: 'yeti', name: 'スノーモンキー', world: 2, hp: 72, atk: 16, exp: 62, gold: 58,
+        id: 'yeti', name: 'スノーモンキー', world: 2, hp: 118, atk: 16, exp: 62, gold: 58,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="4" y="2" width="8" height="5" fill="#f8fafc"/>
           <rect x="5" y="4" width="6" height="3" fill="#94a3b8"/>
@@ -1191,7 +1188,7 @@
         </svg>`
       },
       {
-        id: 'w2_sub', name: 'ブリザードナイト', world: 2, hp: 96, atk: 18, exp: 95, gold: 105,
+        id: 'w2_sub', name: 'ブリザードナイト', world: 2, hp: 165, atk: 18, exp: 95, gold: 105,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="5" y="2" width="6" height="4" fill="#38bdf8"/>
           <rect x="6" y="4" width="4" height="1" fill="#fef08a"/>
@@ -1200,7 +1197,7 @@
         </svg>`
       },
       {
-        id: 'w2_boss', name: 'こおりりゅうグラキエス', world: 2, isWorldBoss: true, hp: 135, atk: 21, exp: 200, gold: 230,
+        id: 'w2_boss', name: 'こおりりゅうグラキエス', world: 2, isWorldBoss: true, hp: 240, atk: 21, exp: 200, gold: 230,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="2" y="2" width="3" height="3" fill="#7dd3fc"/><rect x="11" y="2" width="3" height="3" fill="#7dd3fc"/>
           <rect x="4" y="3" width="8" height="5" fill="#0284c7"/><rect x="5" y="5" width="2" height="1" fill="#fef08a"/>
@@ -1210,7 +1207,7 @@
         </svg>`
       },
       {
-        id: 'griffin', name: 'スカイグリフォン', world: 3, hp: 105, atk: 22, exp: 95, gold: 88,
+        id: 'griffin', name: 'スカイグリフォン', world: 3, hp: 170, atk: 22, exp: 95, gold: 88,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="1" y="3" width="4" height="4" fill="#fde047"/><rect x="11" y="3" width="4" height="4" fill="#fde047"/>
           <rect x="5" y="3" width="6" height="5" fill="#f59e0b"/><rect x="7" y="5" width="2" height="2" fill="#fff"/>
@@ -1218,7 +1215,7 @@
         </svg>`
       },
       {
-        id: 'cloudspirit', name: 'サンダークラウド', world: 3, hp: 118, atk: 24, exp: 110, gold: 98,
+        id: 'cloudspirit', name: 'サンダークラウド', world: 3, hp: 195, atk: 24, exp: 110, gold: 98,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="4" y="3" width="8" height="6" fill="#f8fafc"/><rect x="2" y="5" width="12" height="4" fill="#e2e8f0"/>
           <rect x="5" y="6" width="2" height="1" fill="#ef4444"/><rect x="9" y="6" width="2" height="1" fill="#ef4444"/>
@@ -1226,7 +1223,7 @@
         </svg>`
       },
       {
-        id: 'w3_sub', name: 'てんくうのきし', world: 3, hp: 140, atk: 26, exp: 145, gold: 150,
+        id: 'w3_sub', name: 'てんくうのきし', world: 3, hp: 250, atk: 26, exp: 145, gold: 150,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="5" y="2" width="6" height="4" fill="#e0f2fe"/><rect x="4" y="6" width="8" height="6" fill="#38bdf8"/>
           <rect x="1" y="4" width="3" height="5" fill="#fff"/><rect x="12" y="4" width="3" height="5" fill="#fff"/>
@@ -1234,7 +1231,7 @@
         </svg>`
       },
       {
-        id: 'w3_boss', name: '天空しんゼフィロス', world: 3, isWorldBoss: true, hp: 205, atk: 30, exp: 320, gold: 360,
+        id: 'w3_boss', name: '天空しんゼフィロス', world: 3, isWorldBoss: true, hp: 360, atk: 30, exp: 320, gold: 360,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="6" y="1" width="4" height="2" fill="#facc15"/><rect x="4" y="3" width="8" height="4" fill="#fef08a"/>
           <rect x="0" y="4" width="4" height="7" fill="#38bdf8"/><rect x="12" y="4" width="4" height="7" fill="#38bdf8"/>
@@ -1242,7 +1239,7 @@
         </svg>`
       },
       {
-        id: 'armor', name: 'カオスアーマー', world: 4, hp: 165, atk: 32, exp: 165, gold: 150,
+        id: 'armor', name: 'カオスアーマー', world: 4, hp: 280, atk: 32, exp: 165, gold: 150,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="5" y="2" width="6" height="4" fill="#475569"/><rect x="6" y="4" width="1" height="1" fill="#ef4444"/>
           <rect x="9" y="4" width="1" height="1" fill="#ef4444"/><rect x="3" y="6" width="10" height="7" fill="#334155"/>
@@ -1250,7 +1247,7 @@
         </svg>`
       },
       {
-        id: 'w4_sub', name: 'アビスデーモン', world: 4, hp: 195, atk: 35, exp: 210, gold: 220,
+        id: 'w4_sub', name: 'アビスデーモン', world: 4, hp: 370, atk: 35, exp: 210, gold: 220,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="3" y="1" width="2" height="3" fill="#ef4444"/><rect x="11" y="1" width="2" height="3" fill="#ef4444"/>
           <rect x="4" y="4" width="8" height="8" fill="#581c87"/><rect x="5" y="6" width="2" height="2" fill="#facc15"/>
@@ -1258,7 +1255,7 @@
         </svg>`
       },
       {
-        id: 'w4_boss', name: 'まどうこうていザルク', world: 4, isWorldBoss: true, hp: 280, atk: 40, exp: 480, gold: 520,
+        id: 'w4_boss', name: 'まどうこうていザルク', world: 4, isWorldBoss: true, hp: 520, atk: 40, exp: 480, gold: 520,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="5" y="1" width="6" height="2" fill="#facc15"/><rect x="4" y="3" width="8" height="4" fill="#312e81"/>
           <rect x="5" y="5" width="2" height="1" fill="#ef4444"/><rect x="9" y="5" width="2" height="1" fill="#ef4444"/>
@@ -1266,14 +1263,14 @@
         </svg>`
       },
       {
-        id: 'astral_guard', name: 'アストラルナイト', world: 5, hp: 235, atk: 42, exp: 260, gold: 240,
+        id: 'astral_guard', name: 'アストラルナイト', world: 5, hp: 410, atk: 42, exp: 260, gold: 240,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="5" y="2" width="6" height="4" fill="#fde047"/><rect x="4" y="6" width="8" height="7" fill="#4f46e5"/>
           <rect x="2" y="5" width="2" height="6" fill="#38bdf8"/><rect x="12" y="5" width="2" height="6" fill="#38bdf8"/>
         </svg>`
       },
       {
-        id: 'w5_sub', name: 'じくうのまじん', world: 5, hp: 260, atk: 45, exp: 310, gold: 320,
+        id: 'w5_sub', name: 'じくうのまじん', world: 5, hp: 520, atk: 45, exp: 310, gold: 320,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="4" y="2" width="8" height="2" fill="#facc15"/><rect x="3" y="4" width="10" height="8" fill="#4f46e5"/>
           <rect x="5" y="6" width="6" height="4" fill="#fef08a"/><rect x="7" y="6" width="1" height="3" fill="#000"/>
@@ -1281,7 +1278,7 @@
         </svg>`
       },
       {
-        id: 'w5_boss', name: 'そうせいしんオメガ', world: 5, isWorldBoss: true, isTimeAttack: true, hp: 360, atk: 48, exp: 999, gold: 999,
+        id: 'w5_boss', name: 'そうせいしんオメガ', world: 5, isWorldBoss: true, isTimeAttack: true, hp: 720, atk: 48, exp: 999, gold: 999,
         svg: `<svg width="110" height="100" viewBox="0 0 16 16" shape-rendering="crispEdges">
           <rect x="5" y="0" width="6" height="2" fill="#fde047"/><rect x="3" y="2" width="10" height="3" fill="#a855f7"/>
           <rect x="1" y="5" width="14" height="7" fill="#6b21a8"/><rect x="5" y="4" width="6" height="6" fill="#fff"/>
@@ -1471,8 +1468,8 @@
         unlockedWorld: unlW,
         clearedWorlds: cleared,
         lv,
-        maxHp: Math.max(34, maxHp),
-        hp: Math.max(34, maxHp),
+        maxHp: Math.max(42, maxHp),
+        hp: Math.max(42, maxHp),
         maxMp: Math.max(12, maxMp),
         mp: Math.max(12, maxMp),
         baseAtk: 12 + (lv - 1) * 4,
@@ -1505,8 +1502,8 @@
       currentMap: 'world',
 
       lv: 1,
-      hp: 34,
-      maxHp: 34,
+      hp: 42,
+      maxHp: 42,
       mp: 12,
       maxMp: 12,
       baseAtk: 12,
@@ -1551,6 +1548,7 @@
       focusedPos: 0,
       memos: ['', '', ''],
       questionStartTime: 0,
+      critChanceTimer: null,
       timeAttackTimer: null,
       pendingNextWorld: null
     };
@@ -1596,7 +1594,7 @@
           currentWorld: d.currentWorld || 1,
           unlockedWorld: d.unlockedWorld || 1,
           clearedWorlds: d.clearedWorlds || [],
-          lv: d.lv || 1, hp: d.hp || 34, maxHp: d.maxHp || 34, mp: d.mp || 12, maxMp: d.maxMp || 12,
+          lv: d.lv || 1, hp: d.hp || 42, maxHp: d.maxHp || 42, mp: d.mp || 12, maxMp: d.maxMp || 12,
           baseAtk: d.baseAtk || 12, baseDef: d.baseDef || 3,
           weaponAtk: d.weaponAtk || 0, weaponName: d.weaponName || 'ひのきのぼう',
           shieldDef: d.shieldDef || 0, shieldName: d.shieldName || 'ぬののふく',
@@ -1639,7 +1637,7 @@
       localStorage.removeItem(SAVE_KEY);
       Object.assign(state, {
         currentWorld: 1, unlockedWorld: 1, clearedWorlds: [], currentMap: 'world',
-        lv: 1, hp: 34, maxHp: 34, mp: 12, maxMp: 12,
+        lv: 1, hp: 42, maxHp: 42, mp: 12, maxMp: 12,
         baseAtk: 12, baseDef: 3, weaponAtk: 0, weaponName: 'ひのきのぼう', shieldDef: 0, shieldName: 'ぬののふく',
         exp: 0, nextExp: 20, gold: 25, maxGold: 25,
         defeatCounts: {}, openedChests: [], defeatedBosses: [],
@@ -1952,51 +1950,53 @@
     function drawTile(mapObj, x, y, px, py, frame) {
       const t = mapObj.data[y][x];
       const pal = WORLD_PALETTES[state.currentWorld];
+      // サブピクセル描画によるタイル間の1pxすき間（青い縦線・横線）を防ぐため描画サイズをわずかに重ねる
+      const S = TILE_SIZE + 0.6;
 
       if (t === 0) {
         ctx.fillStyle = pal.sea;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = pal.wave;
         const w = Math.sin(frame * 0.08 + x + y) * 3;
         ctx.fillRect(px + 8 + w, py + 12, 12, 3);
         ctx.fillRect(px + 20 - w, py + 28, 12, 3);
       } else if (t === 1) {
         ctx.fillStyle = pal.ground;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = pal.accent;
         ctx.fillRect(px + 10, py + 12, 4, 5);
         ctx.fillRect(px + 28, py + 26, 4, 5);
       } else if (t === 2) {
         ctx.fillStyle = state.currentMap === 'town' ? '#64748b' : pal.ground;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#78350f';
         ctx.fillRect(px + 18, py + 28, 8, 12);
         ctx.fillStyle = pal.sub;
         ctx.beginPath(); ctx.arc(px + 22, py + 20, 14, 0, Math.PI * 2); ctx.fill();
       } else if (t === 3) {
         ctx.fillStyle = pal.danger;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = pal.accent;
         ctx.fillRect(px + 10, py + 16, 8, 4);
       } else if (t === 4) {
         ctx.fillStyle = pal.north;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = pal.wave;
         ctx.fillRect(px + 8, py + 12, 10, 4);
       } else if (t === 5) {
         ctx.fillStyle = pal.castle;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.strokeStyle = '#facc15';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 4);
       } else if (t === 6) {
         ctx.fillStyle = pal.sea;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#b45309';
-        ctx.fillRect(px + 4, py, TILE_SIZE - 8, TILE_SIZE);
+        ctx.fillRect(px + 4, py, TILE_SIZE - 8, S);
       } else if (t === 7) {
         ctx.fillStyle = state.currentMap === 'town' ? '#64748b' : pal.ground;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#f8fafc';
         ctx.fillRect(px + 6, py + 14, 32, 26);
         ctx.fillStyle = '#ef4444';
@@ -2005,12 +2005,12 @@
         ctx.fillRect(px + 18, py + 26, 8, 14);
       } else if (t === 8) {
         ctx.fillStyle = state.currentMap === 'cave' ? '#1e293b' : '#334155';
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = state.currentMap === 'cave' ? '#0f172a' : '#64748b';
         ctx.fillRect(px + 3, py + 3, TILE_SIZE - 6, TILE_SIZE - 6);
       } else if (t === 9) {
         ctx.fillStyle = state.currentMap === 'cave' ? '#44403c' : pal.ground;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#d97706';
         ctx.fillRect(px + 8, py + 14, 28, 20);
         ctx.strokeStyle = '#fef08a';
@@ -2020,7 +2020,7 @@
         ctx.fillRect(px + 20, py + 21, 4, 6);
       } else if (t === 10) {
         ctx.fillStyle = pal.ground;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#fde047';
         ctx.fillRect(px + 6, py + 12, 32, 28);
         ctx.fillStyle = '#0284c7';
@@ -2030,20 +2030,20 @@
         ctx.fillText('まち', px + 11, py + 30);
       } else if (t === 11) {
         ctx.fillStyle = pal.ground;
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#475569';
         ctx.beginPath(); ctx.arc(px + 22, py + 26, 17, Math.PI, 0); ctx.fill();
         ctx.fillStyle = '#090d16';
         ctx.beginPath(); ctx.arc(px + 22, py + 28, 11, Math.PI, 0); ctx.fill();
       } else if (t === 12) {
         ctx.fillStyle = '#64748b';
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.strokeStyle = '#475569';
         ctx.lineWidth = 1;
         ctx.strokeRect(px + 2, py + 2, TILE_SIZE - 4, TILE_SIZE - 4);
       } else if (t === 13) {
         ctx.fillStyle = '#64748b';
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#b45309';
         ctx.fillRect(px + 2, py + 12, TILE_SIZE - 4, 24);
         ctx.fillStyle = '#facc15';
@@ -2057,7 +2057,7 @@
         ctx.fillText('でぐち', px + 6, py + 26);
       } else if (t === 15) {
         ctx.fillStyle = '#44403c';
-        ctx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+        ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#292524';
         ctx.fillRect(px + 12, py + 14, 6, 4);
       }
@@ -2348,6 +2348,10 @@
         clearInterval(state.timeAttackTimer);
         state.timeAttackTimer = null;
       }
+      if (state.critChanceTimer) {
+        clearTimeout(state.critChanceTimer);
+        state.critChanceTimer = null;
+      }
       document.getElementById('timeAttackBarWrap').classList.add('hidden');
     }
 
@@ -2537,9 +2541,9 @@
       if (state.battlePhase !== 'command') return;
       sfx.beep();
       const spells = [
-        { id: 'hoimi',    name: 'ホイミ',     mp: 3, reqLv: 1, desc: 'ひっ算で HPを 45 かいふく' },
+        { id: 'hoimi',    name: 'ホイミ',     mp: 3, reqLv: 1, desc: 'ひっ算で HPを 55 かいふく' },
         { id: 'gira',     name: 'ギラ',       mp: 4, reqLv: 3, desc: 'けいさんなしで かならず 32 ダメージ！' },
-        { id: 'behoimi',  name: 'ベホイミ',   mp: 6, reqLv: 5, desc: 'ひっ算で HPを 110 かいふく' },
+        { id: 'behoimi',  name: 'ベホイミ',   mp: 6, reqLv: 5, desc: 'ひっ算で HPを 135 かいふく' },
         { id: 'ionazun',  name: 'イオナズン', mp: 9, reqLv: 7, desc: 'けいさんなしで かならず 90 大ダメージ！' }
       ];
 
@@ -2662,7 +2666,13 @@
           }
         }, 100);
       } else {
-        document.getElementById('timerDisplay').textContent = '⚡ かいしんチャンス中！';
+        const timerEl = document.getElementById('timerDisplay');
+        timerEl.textContent = '⚡ かいしんチャンス中！';
+        state.critChanceTimer = setTimeout(() => {
+          if (state.battlePhase === 'math' && !state.enemy.isTimeAttack) {
+            timerEl.textContent = '';
+          }
+        }, 5000);
       }
     }
 
@@ -2792,7 +2802,7 @@
       const userAns = Number(state.userDigits[2] || 0) * 100 + Number(state.userDigits[1] || 0) * 10 + Number(state.userDigits[0] || 0);
       const correctAns = state.problem.ans;
       const elapsedSec = (Date.now() - state.questionStartTime) / 1000;
-      const isCrit = elapsedSec <= 8.0;
+      const isCrit = elapsedSec <= 5.0;
       state.totalAttempts += 1;
 
       if (userAns === correctAns) {
@@ -2826,7 +2836,7 @@
         } else {
           sfx.heal();
           const cost = state.battleCmd === 'behoimi' ? 6 : 3;
-          const healAmt = state.battleCmd === 'behoimi' ? 110 : 45;
+          const healAmt = state.battleCmd === 'behoimi' ? 135 : 55;
           state.mp = Math.max(0, state.mp - cost);
           state.hp = Math.min(state.maxHp, state.hp + healAmt);
           updateBattleUI();
