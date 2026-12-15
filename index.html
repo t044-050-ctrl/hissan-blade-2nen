@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ひっさんブレイド２年</title>
-  <meta property="og:title" content="ひっさんブレイド２年">
-    <meta property="og:description" content="【２年算数】たし算とひき算の筆算を解きながら進む冒険ゲームです。">
-    <meta property="og:type" content="website">
+  <title>ひっさんブレイド</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
@@ -312,6 +309,10 @@
             <div class="flex justify-between text-sky-300 text-[0.98cqw]">
               <span>たて</span>
               <span id="hudShield">ぬののふく</span>
+            </div>
+            <div class="flex justify-between text-cyan-300 text-[0.98cqw] pt-[0.2cqw] border-t border-slate-700">
+              <span>💎 オーブ</span>
+              <span id="hudOrbs" class="font-bold">0 / 4</span>
             </div>
           </div>
         </div>
@@ -1019,6 +1020,45 @@
 
     let activeChests = [];
     let activeBosses = [];
+    let activeOrbs = [];
+
+    const WORLD_ORB_DEFS = {
+      1: [
+        { key: 'grass', map: 'world', x: 15, y: 23, color: '#22c55e', name: 'みどりのオーブ' },
+        { key: 'snow',  map: 'world', x: 10, y: 2,  color: '#38bdf8', name: 'こおりのオーブ' },
+        { key: 'fire',  map: 'world', x: 31, y: 15, color: '#ef4444', name: 'ほのおのオーブ' },
+        { key: 'cave',  map: 'cave',  x: 15, y: 8,  color: '#c084fc', name: 'どうくつのオーブ' }
+      ],
+      2: [
+        { key: 'grass', map: 'world', x: 3,  y: 16, color: '#38bdf8', name: 'ひょうがのオーブ' },
+        { key: 'snow',  map: 'world', x: 2,  y: 7,  color: '#e0f2fe', name: 'ゆきどけのオーブ' },
+        { key: 'fire',  map: 'world', x: 23, y: 15, color: '#0284c7', name: 'つららのオーブ' },
+        { key: 'cave',  map: 'cave',  x: 15, y: 8,  color: '#818cf8', name: 'しんぴのオーブ' }
+      ],
+      3: [
+        { key: 'grass', map: 'world', x: 16, y: 13, color: '#fde047', name: 'たいようのオーブ' },
+        { key: 'snow',  map: 'world', x: 11, y: 8,  color: '#ffffff', name: 'しらくものオーブ' },
+        { key: 'fire',  map: 'world', x: 25, y: 24, color: '#f59e0b', name: 'いかずちのオーブ' },
+        { key: 'cave',  map: 'cave',  x: 15, y: 8,  color: '#38bdf8', name: 'そらかぜのオーブ' }
+      ],
+      4: [
+        { key: 'grass', map: 'world', x: 2,  y: 24, color: '#a855f7', name: 'やみのオーブ' },
+        { key: 'snow',  map: 'world', x: 6,  y: 2,  color: '#ec4899', name: 'まどうのオーブ' },
+        { key: 'fire',  map: 'world', x: 31, y: 21, color: '#f43f5e', name: 'ぐれんのオーブ' },
+        { key: 'cave',  map: 'cave',  x: 15, y: 8,  color: '#6366f1', name: 'ふういんのオーブ' }
+      ],
+      5: [
+        { key: 'grass', map: 'world', x: 13, y: 16, color: '#fde047', name: 'ほしくずのオーブ' },
+        { key: 'snow',  map: 'world', x: 2,  y: 2,  color: '#38bdf8', name: 'ぎんがのオーブ' },
+        { key: 'fire',  map: 'world', x: 22, y: 23, color: '#f472b6', name: 'きせきのオーブ' },
+        { key: 'cave',  map: 'cave',  x: 15, y: 8,  color: '#c084fc', name: 'そうせいのオーブ' }
+      ]
+    };
+
+    function getWorldOrbCount(worldNum) {
+      const defs = WORLD_ORB_DEFS[worldNum] || [];
+      return defs.filter(o => state.collectedOrbs.includes(`w${worldNum}_orb_${o.key}`)).length;
+    }
 
     function buildMapsForWorld(worldNum) {
       const W = MAPS.world.w;
@@ -1094,6 +1134,16 @@
 
       MAPS.cave.data[1][1] = state.openedChests.includes(`w${worldNum}_c4`) ? 15 : 9;
       MAPS.cave.data[1][16] = state.openedChests.includes(`w${worldNum}_c5`) ? 15 : 9;
+
+      // 4つのせいなるオーブを配置
+      activeOrbs = (WORLD_ORB_DEFS[worldNum] || []).map(def => {
+        const id = `w${worldNum}_orb_${def.key}`;
+        return {
+          ...def,
+          id,
+          collected: state.collectedOrbs.includes(id)
+        };
+      });
 
       const wData = WORLDS[worldNum - 1];
       const subBossId = `w${worldNum}_sub`;
@@ -1522,6 +1572,7 @@
 
       defeatCounts: {},
       openedChests: [],
+      collectedOrbs: [],
       defeatedBosses: [],
       totalWins: 0,
       totalCorrect: 0,
@@ -1577,6 +1628,7 @@
           exp: state.exp, nextExp: state.nextExp, gold: state.gold, maxGold: state.maxGold,
           defeatCounts: state.defeatCounts,
           openedChests: state.openedChests,
+          collectedOrbs: state.collectedOrbs,
           defeatedBosses: state.defeatedBosses,
           totalWins: state.totalWins,
           totalCorrect: state.totalCorrect,
@@ -1604,6 +1656,7 @@
           exp: d.exp || 0, nextExp: d.nextExp || 20, gold: d.gold ?? 25, maxGold: d.maxGold ?? 25,
           defeatCounts: d.defeatCounts || {},
           openedChests: d.openedChests || [],
+          collectedOrbs: d.collectedOrbs || [],
           defeatedBosses: d.defeatedBosses || [],
           totalWins: d.totalWins || 0,
           totalCorrect: d.totalCorrect || 0,
@@ -1643,7 +1696,7 @@
         lv: 1, hp: 42, maxHp: 42, mp: 12, maxMp: 12,
         baseAtk: 12, baseDef: 3, weaponAtk: 0, weaponName: 'ひのきのぼう', shieldDef: 0, shieldName: 'ぬののふく',
         exp: 0, nextExp: 20, gold: 25, maxGold: 25,
-        defeatCounts: {}, openedChests: [], defeatedBosses: [],
+        defeatCounts: {}, openedChests: [], collectedOrbs: [], defeatedBosses: [],
         totalWins: 0, totalCorrect: 0, totalAttempts: 0, currentStreak: 0, maxStreak: 0, critCount: 0
       });
       document.getElementById('modeTitle').classList.add('hidden');
@@ -1760,7 +1813,11 @@
       updateAreaBanner();
 
       const wData = WORLDS[worldNum - 1];
-      setMapMessage(customMsg || `✨ ${wData.badge}「${wData.name}」に とうちゃくした！\n北東の 城にいる ボス「${wData.bossName}」を めざそう！`);
+      const orbCount = getWorldOrbCount(worldNum);
+      const orbHint = orbCount >= 4
+        ? `北東の 城にいる ボス「${wData.bossName}」を めざそう！`
+        : `4つの せいなるオーブ（草原・雪原・荒野・どうくつ）を あつめて 城の 結界を とこう！`;
+      setMapMessage(customMsg || `✨ ${wData.badge}「${wData.name}」に とうちゃくした！\n${orbHint}`);
     }
 
     function updateAreaBanner() {
@@ -1845,11 +1902,41 @@
         return;
       }
 
+      // 北東の城への橋(6)：4つのオーブが揃っていないと魔法の結界で通れない
+      if (state.currentMap === 'world' && tile === 6) {
+        const orbCount = getWorldOrbCount(state.currentWorld);
+        if (orbCount < 4) {
+          sfx.error();
+          const remain = 4 - orbCount;
+          const missingNames = activeOrbs.filter(o => !o.collected).map(o => o.name).join('・');
+          setMapMessage(`🔮 まほうの 結界が はられていて すすめない！\n<span class="text-cyan-300">4つの オーブ（あと ${remain}つ：${missingNames}）を あつめると 結界が とけるぞ！</span>`);
+          return;
+        }
+      }
+
       state.px = nx;
       state.py = ny;
       state.stepCount += 1;
       sfx.step();
       updateAreaBanner();
+
+      // せいなるオーブの台座に到達したとき
+      const orb = activeOrbs.find(o => o.map === state.currentMap && !o.collected && o.x === nx && o.y === ny);
+      if (orb) {
+        orb.collected = true;
+        if (!state.collectedOrbs.includes(orb.id)) state.collectedOrbs.push(orb.id);
+        saveGame();
+        updateHUD();
+        const count = getWorldOrbCount(state.currentWorld);
+        if (count >= 4) {
+          sfx.endingFanfare();
+          setMapMessage(`💎「<span class="text-amber-300 font-bold">${orb.name}</span>」を てにいれた！（4 / 4）\n<span class="text-cyan-300 font-bold">✨ すべての オーブが そろい、北東の 城への 結界が とけた！！</span>`);
+        } else {
+          sfx.chest();
+          setMapMessage(`💎 せいなるオーブ「<span class="text-amber-300 font-bold">${orb.name}</span>」を てにいれた！（${count} / 4）\nのこりの オーブも さがしにいこう！`);
+        }
+        return;
+      }
 
       if (state.currentMap === 'world' && tile === 10) {
         state.savedWorldPos = { x: nx, y: ny + 1 };
@@ -1997,6 +2084,18 @@
         ctx.fillRect(px, py, S, S);
         ctx.fillStyle = '#b45309';
         ctx.fillRect(px + 4, py, TILE_SIZE - 8, S);
+        // オーブが4つ揃っていないときは魔法の結界バリアを描画
+        if (getWorldOrbCount(state.currentWorld) < 4) {
+          const alpha = 0.45 + Math.sin(frame * 0.14) * 0.2;
+          ctx.fillStyle = `rgba(168, 85, 247, ${alpha})`;
+          ctx.fillRect(px + 2, py + 4, TILE_SIZE - 4, TILE_SIZE - 8);
+          ctx.strokeStyle = '#f0abfc';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(px + 4, py + 6, TILE_SIZE - 8, TILE_SIZE - 12);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 11px DotGothic16';
+          ctx.fillText('結界', px + 11, py + 26);
+        }
       } else if (t === 7) {
         ctx.fillStyle = state.currentMap === 'town' ? '#64748b' : pal.ground;
         ctx.fillRect(px, py, S, S);
@@ -2119,6 +2218,35 @@
       ctx.fillRect(px + 25, py + 12 + bob, 2, 2);
     }
 
+    function drawOrbOnMap(orb, px, py, frame) {
+      const floatY = Math.sin(frame * 0.12) * 3;
+      // 光る台座
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(px + 10, py + 31, 24, 7);
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(px + 14, py + 26, 16, 5);
+
+      // オーブの光のオーラ
+      const glow = 0.28 + Math.sin(frame * 0.16) * 0.14;
+      ctx.fillStyle = `rgba(255, 255, 255, ${glow})`;
+      ctx.beginPath();
+      ctx.arc(px + 22, py + 16 + floatY, 13, 0, Math.PI * 2);
+      ctx.fill();
+
+      // オーブ本体
+      ctx.fillStyle = orb.color;
+      ctx.beginPath();
+      ctx.arc(px + 22, py + 16 + floatY, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // キラッと光るハイライト
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(px + 18, py + 12 + floatY, 3, 3);
+    }
+
     function drawBossSymbolOnMap(boss, px, py, frame) {
       const pulse = Math.sin(frame * 0.12) * 2;
       ctx.fillStyle = 'rgba(0,0,0,0.45)';
@@ -2129,15 +2257,57 @@
         ctx.fillRect(px + 9, py + 12 - pulse, 26, 22);
         ctx.fillStyle = '#ef4444';
         ctx.fillRect(px + 11, py + 21 - pulse, 22, 4);
-      } else {
-        ctx.fillStyle = '#7e22ce';
-        ctx.fillRect(px + 8, py + 8 - pulse, 28, 28);
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(px + 10, py + 3 - pulse, 5, 6);
-        ctx.fillRect(px + 29, py + 3 - pulse, 5, 6);
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(px + 14, py + 15 - pulse, 4, 3);
-        ctx.fillRect(px + 26, py + 15 - pulse, 4, 3);
+        return;
+      }
+
+      // バトル画面の16x16ドット絵と色・形を完全一致させて描画
+      const s = 2.4;
+      const ox = px + 22 - 8 * s;
+      const oy = py + 4 - pulse;
+      const r = (gx, gy, gw, gh, col) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(ox + gx * s, oy + gy * s, gw * s, gh * s);
+      };
+
+      if (boss.monsterId === 'w1_boss') {
+        // まおうりゅうおう
+        r(3, 1, 2, 3, '#facc15'); r(11, 1, 2, 3, '#facc15');
+        r(4, 3, 8, 5, '#7e22ce');
+        r(5, 5, 2, 1, '#ef4444'); r(9, 5, 2, 1, '#ef4444');
+        r(1, 6, 3, 6, '#581c87'); r(12, 6, 3, 6, '#581c87');
+        r(4, 8, 8, 6, '#6b21a8');
+        r(6, 9, 4, 4, '#facc15');
+      } else if (boss.monsterId === 'w2_boss') {
+        // こおりりゅうグラキエス
+        r(2, 2, 3, 3, '#7dd3fc'); r(11, 2, 3, 3, '#7dd3fc');
+        r(4, 3, 8, 5, '#0284c7');
+        r(5, 5, 2, 1, '#fef08a'); r(9, 5, 2, 1, '#fef08a');
+        r(1, 5, 3, 6, '#38bdf8'); r(12, 5, 3, 6, '#38bdf8');
+        r(4, 8, 8, 6, '#0369a1');
+        r(6, 9, 4, 4, '#e0f2fe');
+      } else if (boss.monsterId === 'w3_boss') {
+        // 天空しんゼフィロス
+        r(6, 1, 4, 2, '#facc15');
+        r(4, 3, 8, 4, '#fef08a');
+        r(0, 4, 4, 7, '#38bdf8'); r(12, 4, 4, 7, '#38bdf8');
+        r(4, 7, 8, 7, '#0284c7');
+        r(6, 8, 4, 4, '#ffffff');
+      } else if (boss.monsterId === 'w4_boss') {
+        // まどうこうていザルク
+        r(5, 1, 6, 2, '#facc15');
+        r(4, 3, 8, 4, '#312e81');
+        r(5, 5, 2, 1, '#ef4444'); r(9, 5, 2, 1, '#ef4444');
+        r(2, 7, 12, 7, '#4c1d95');
+        r(6, 8, 4, 5, '#ec4899');
+      } else if (boss.monsterId === 'w5_boss') {
+        // そうせいしんオメガ
+        r(5, 0, 6, 2, '#fde047');
+        r(3, 2, 10, 3, '#a855f7');
+        r(1, 5, 14, 7, '#6b21a8');
+        r(5, 4, 6, 6, '#ffffff');
+        r(7, 5, 1, 3, '#ef4444'); r(8, 7, 2, 1, '#0284c7');
+        r(0, 3, 2, 9, '#38bdf8'); r(14, 3, 2, 9, '#38bdf8');
+        r(4, 12, 8, 3, '#facc15');
       }
     }
 
@@ -2157,13 +2327,20 @@
           else if (t === 3) mctx.fillStyle = pal.danger;
           else if (t === 4) mctx.fillStyle = pal.north;
           else if (t === 5) mctx.fillStyle = '#a855f7';
-          else if (t === 6) mctx.fillStyle = '#d97706';
+          else if (t === 6) mctx.fillStyle = getWorldOrbCount(state.currentWorld) < 4 ? '#ec4899' : '#d97706';
           else if (t === 7 || t === 10) mctx.fillStyle = '#ef4444';
           else if (t === 9) mctx.fillStyle = '#facc15';
           else mctx.fillStyle = '#475569';
           mctx.fillRect(x * cw, y * ch, Math.ceil(cw), Math.ceil(ch));
         }
       }
+      // 未取得のオーブをミニマップ上にシアン色で点滅表示
+      activeOrbs.forEach(o => {
+        if (o.map === state.currentMap && !o.collected) {
+          mctx.fillStyle = (Math.floor(animFrame / 15) % 2 === 0) ? '#22d3ee' : '#ffffff';
+          mctx.fillRect(o.x * cw - 1, o.y * ch - 1, cw + 2, ch + 2);
+        }
+      });
       mctx.fillStyle = '#ffffff';
       mctx.fillRect(state.px * cw - 1, state.py * ch - 1, cw + 2, ch + 2);
     }
@@ -2220,6 +2397,12 @@
             drawNPC(npc, Math.floor(npc.x * TILE_SIZE - camX), Math.floor(npc.y * TILE_SIZE - camY), animFrame);
           });
         }
+
+        activeOrbs.forEach(o => {
+          if (o.map === state.currentMap && !o.collected) {
+            drawOrbOnMap(o, Math.floor(o.x * TILE_SIZE - camX), Math.floor(o.y * TILE_SIZE - camY), animFrame);
+          }
+        });
 
         activeBosses.forEach(b => {
           if (b.map === state.currentMap && !b.defeated) {
@@ -2600,8 +2783,9 @@
         if (state.enemyHp <= 0) {
           handleVictory();
         } else {
+          setBattlePhase('enemy_wait');
           setTimeout(() => {
-            if (state.battlePhase === 'command' && state.screen === 'battle') enemyTurn();
+            if (state.battlePhase === 'enemy_wait' && state.screen === 'battle') enemyTurn();
           }, 1250);
         }
         return;
@@ -2684,9 +2868,9 @@
       sfx.damage();
       state.currentStreak = 0;
       setBattleMessage('⏳ じかんぎれ！！ そうせいしんオメガに ときを とめられた！');
-      setBattlePhase('command');
+      setBattlePhase('enemy_wait');
       setTimeout(() => {
-        if (state.battlePhase === 'command' && state.screen === 'battle') enemyTurn();
+        if (state.battlePhase === 'enemy_wait' && state.screen === 'battle') enemyTurn();
       }, 1300);
     }
 
@@ -2849,9 +3033,9 @@
         if (state.enemyHp <= 0) {
           handleVictory();
         } else {
-          setBattlePhase('command');
+          setBattlePhase('enemy_wait');
           setTimeout(() => {
-            if (state.battlePhase === 'command' && state.screen === 'battle') {
+            if (state.battlePhase === 'enemy_wait' && state.screen === 'battle') {
               enemyTurn();
             }
           }, 1250);
@@ -2861,9 +3045,9 @@
         state.currentStreak = 0;
         updateBattleUI();
         setBattleMessage(`💦 ざんねん！ ただしい こたえは「${correctAns}」だった！\nこうげきが はずれてしまった！`);
-        setBattlePhase('command');
+        setBattlePhase('enemy_wait');
         setTimeout(() => {
-          if (state.battlePhase === 'command' && state.screen === 'battle') {
+          if (state.battlePhase === 'enemy_wait' && state.screen === 'battle') {
             enemyTurn();
           }
         }, 1450);
@@ -2897,6 +3081,7 @@
         setBattlePhase('result');
       } else {
         setBattleMessage(`👾 ${state.enemy.name} の こうげき！\nゆうしゃは ${dmg} の ダメージを うけた！ どうする？`);
+        setBattlePhase('command');
       }
     }
 
@@ -3268,6 +3453,7 @@
       document.getElementById('hudGold').textContent = state.gold;
       document.getElementById('hudWeapon').textContent = state.weaponName;
       document.getElementById('hudShield').textContent = state.shieldName;
+      document.getElementById('hudOrbs').textContent = `${getWorldOrbCount(state.currentWorld)} / 4`;
 
       document.getElementById('hudClearedCount').textContent = state.clearedWorlds.length;
       const discoveredCount = Object.keys(state.defeatCounts).filter(k => state.defeatCounts[k] > 0).length;
