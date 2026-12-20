@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ひっさんブレイド２年</title>
-  <meta property="og:title" content="ひっさんブレイド２年">
-    <meta property="og:description" content="【２年算数】たし算とひき算の筆算を解きながら進む冒険ゲームです。">
-    <meta property="og:type" content="website">
+  <title>ひっさんブレイド</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
@@ -2195,7 +2192,8 @@
       questionStartTime: 0,
       critChanceTimer: null,
       timeAttackTimer: null,
-      pendingNextWorld: null
+      pendingNextWorld: null,
+      retrySameProblem: false
     };
 
     function getHeroEvolution(lv) {
@@ -3227,6 +3225,7 @@
       state.enemyMaxHp = monster.hp;
       state.activeBoss = bossObj;
       state.isDefending = false;
+      state.retrySameProblem = false;
 
       setTimeout(() => {
         state.screen = 'battle';
@@ -3481,7 +3480,10 @@
       }
 
       state.battleCmd = cmd;
-      state.problem = generateProblem(state.enemy.world, cmd);
+      if (!state.retrySameProblem) {
+        state.problem = generateProblem(state.enemy.world, cmd);
+      }
+      state.retrySameProblem = false;
       state.userDigits = ['', '', ''];
       state.memos = ['', '', ''];
       state.focusedPos = 0;
@@ -3664,6 +3666,7 @@
       state.totalAttempts += 1;
 
       if (userAns === correctAns) {
+        state.retrySameProblem = false;
         state.totalCorrect += 1;
         state.currentStreak += 1;
         state.maxStreak = Math.max(state.maxStreak, state.currentStreak);
@@ -3714,6 +3717,7 @@
       } else {
         sfx.error();
         state.currentStreak = 0;
+        state.retrySameProblem = true;
         updateBattleUI();
         setBattleMessage(`💦 ざんねん！ ただしい こたえは「${correctAns}」だった！\nこうげきが はずれてしまった！`);
         setBattlePhase('enemy_wait');
@@ -3750,6 +3754,10 @@
         document.getElementById('resultBanner').textContent = 'ぜんめつ してしまった……（やどやへ もどります）';
         document.getElementById('btnResultNext').textContent = '▶ やどやへ もどる（Enter）';
         setBattlePhase('result');
+      } else if (state.retrySameProblem) {
+        setBattleMessage(`👾 ${state.enemy.name} の こうげき！\nゆうしゃは ${dmg} の ダメージを うけた！\nもういちど おなじ もんだいに ちょうせんだ！`);
+        state.battlePhase = 'command';
+        selectBattleCommand(state.battleCmd);
       } else {
         setBattleMessage(`👾 ${state.enemy.name} の こうげき！\nゆうしゃは ${dmg} の ダメージを うけた！ どうする？`);
         setBattlePhase('command');
