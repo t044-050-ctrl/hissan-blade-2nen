@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ひっさんブレイド２年</title>
-  <meta property="og:title" content="ひっさんブレイド２年">
-    <meta property="og:description" content="【２年算数】たし算とひき算の筆算を解きながら進む冒険ゲームです。">
-    <meta property="og:type" content="website">
+  <title>ひっさんブレイド</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
@@ -451,13 +448,6 @@
                 <div class="text-[1.2cqw] font-bold text-amber-300 bg-slate-900 border border-emerald-500 rounded-lg px-[0.7cqw] py-[0.3cqw] shrink-0">
                   のこり <span id="btlPotions">0</span> こ
                 </div>
-              </button>
-
-              <div></div>
-
-              <button onclick="selectBattleCommand('run')" class="border-2 border-white hover:border-slate-400 hover:bg-slate-800 rounded-xl p-[1.2cqw] text-left retro-btn">
-                <div class="text-[1.55cqw] font-bold text-slate-300">5. にげる</div>
-                <div class="text-[1.08cqw] text-slate-400 mt-[0.3cqw]">マップへ もどる（ボスせんは できない）</div>
               </button>
             </div>
           </div>
@@ -4277,7 +4267,6 @@
           if (e.key === '2') openSpellMenu();
           if (e.key === '3') selectBattleCommand('defend');
           if (e.key === '4') usePotionInBattle();
-          if (e.key === '5') selectBattleCommand('run');
         } else if (state.battlePhase === 'math') {
           if (e.key >= '0' && e.key <= '9') {
             e.preventDefault();
